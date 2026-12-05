@@ -1,0 +1,24 @@
+# Dszae
+
+> Projects hub for Dipesh Sapkota (handle: Dszae), a Computer Engineering student at IOE Thapathali Campus, Tribhuvan University, Kathmandu, Nepal. He works on AI/ML, small software tools, and motion design. Full portfolio: https://www.dipeshsapkota7.com.np/
+
+All source code is public at https://github.com/Dszae.
+
+## Live tools on this site
+
+- [Shuddha Voice](https://dszae.github.io/Shuddha-Voice/): free in-browser voice cleanup with noise reduction, 50/60 Hz hum removal, de-esser, leveler and LUFS loudness. Audio is not uploaded.
+- [After Effects Downgrade](https://dszae.github.io/After_effects_downgrade/): converts .aep, .aet, .aepx and .ffx files so older After Effects versions can open them. Client-side, also a CLI.
+- [wavecursor](https://dszae.github.io/wavecursor/): sine-wave cursor trail with spring ring, click ripples and pixel rulers, for web pages and Windows.
+- [Workshop MCQs](https://dszae.github.io/workshopmcqs/): multiple-choice practice for Engineering Workshop (ENME 106).
+
+## Other projects
+
+- [after-effects-mcp](https://github.com/Dszae/after-effects-mcp): MCP server and panel that lets AI agents build layers, keyframes, expressions and effects in After Effects.
+- [AltTabs](https://github.com/Dszae/AltTabs): keyboard-driven tab switcher for Chromium browsers on Windows.
+- [taskbar-fixer](https://github.com/Dszae/taskbar-fixer): Windhawk mod that hides the Windows 11 taskbar while chosen apps run.
+- [ShieldFix](https://github.com/Dszae/ShieldFix): browser extension that fixes "ad blocker detected" walls locally.
+- [interactive-physics-lab](https://github.com/Dszae/interactive-physics-lab): NumPy engine and Jupyter notebooks visualizing electromagnetic fields.
+- [beatMarker](https://github.com/Dszae/beatMarker): After Effects panel that places beat markers from audio.
+- [git-visualizer](https://github.com/Dszae/git-visualizer): interactive Git learning tool.
+- [Personal-Website-SEO-Crawler](https://github.com/Dszae/Personal-Website-SEO-Crawler): technical SEO audit crawler with a Streamlit dashboard.
+- [ioe-admission-guide](https://github.com/Dszae/ioe-admission-guide): rank prediction and priority planning for IOE applicants.

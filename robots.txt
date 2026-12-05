@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dszae.github.io/sitemap.xml
