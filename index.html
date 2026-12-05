@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dszae · Projects by Dipesh Sapkota</title>
+<meta name="description" content="Browser tools, Windows utilities and After Effects add-ons by Dipesh Sapkota, Computer Engineering student at IOE Thapathali Campus, Kathmandu.">
+<style>
+  :root { --bg:#0f1115; --fg:#e7e9ee; --muted:#9aa1ad; --line:#252a33; --accent:#7cc4a4; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#fbfbf9; --fg:#1b1d21; --muted:#5d636e; --line:#e3e4e0; --accent:#1f7a55; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+    font:16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:64px 24px 48px; }
+  h1 { font-size:28px; margin:0 0 4px; letter-spacing:-0.01em; }
+  .tag { color:var(--muted); margin:0 0 20px; }
+  p { margin:0 0 16px; }
+  a { color:var(--accent); text-underline-offset:3px; }
+  h2 { font-size:13px; text-transform:none; color:var(--muted); font-weight:600;
+    margin:48px 0 8px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+  ul { list-style:none; margin:0; padding:0; }
+  li { padding:14px 0; border-bottom:1px solid var(--line); }
+  li a.name { font-weight:600; color:var(--fg); text-decoration:none; }
+  li a.name:hover { color:var(--accent); }
+  .meta { font:12px ui-monospace, SFMono-Regular, Consolas, monospace; color:var(--muted); margin-left:8px; }
+  li p { margin:4px 0 0; color:var(--muted); font-size:15px; }
+  footer { margin-top:48px; color:var(--muted); font-size:14px; }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dipesh Sapkota</h1>
+  <p class="tag">Computer Engineering Student · AI/ML Enthusiast · Motion Designer</p>
+  <p>I study Computer Engineering at IOE Thapathali Campus in Kathmandu. This page collects the small tools I've built and host here, along with links to the rest of my code.</p>
+  <p>The full portfolio, with blog and CV, is at <a href="https://www.dipeshsapkota7.com.np/">dipeshsapkota7.com.np</a>. The code is all on <a href="https://github.com/Dszae">GitHub</a>.</p>
+
+  <!-- shortcut: lists are hand-kept; add a line when a repo gets Pages or a new project ships -->
+  <h2>Running on this site</h2>
+  <ul>
+    <li><a class="name" href="/Shuddha-Voice/">Shuddha Voice</a><span class="meta">HTML · Web Audio</span>
+      <p>Voice cleanup in the browser: noise reduction, 50/60 Hz hum removal, de-esser, leveler and LUFS loudness for YouTube and podcasts. Audio never leaves your machine.</p></li>
+    <li><a class="name" href="/After_effects_downgrade/">After Effects Downgrade</a><span class="meta">JavaScript</span>
+      <p>Converts After Effects projects (.aep, .aet, .aepx) and presets (.ffx) so older versions can open them. Runs client-side, with a CLI as well.</p></li>
+    <li><a class="name" href="/wavecursor/">wavecursor</a><span class="meta">JavaScript · C#</span>
+      <p>A cursor with a sine-wave trail, spring ring, click ripples, coordinate readout and pixel rulers. One file for web pages, plus a Windows desktop version.</p></li>
+    <li><a class="name" href="/workshopmcqs/">Workshop MCQs</a><span class="meta">JavaScript</span>
+      <p>Multiple-choice practice for Engineering Workshop (ENME 106).</p></li>
+  </ul>
+
+  <h2>Other projects</h2>
+  <ul>
+    <li><a class="name" href="https://github.com/Dszae/after-effects-mcp">after-effects-mcp</a><span class="meta">TypeScript</span>
+      <p>MCP server and in-app panel that lets Claude, Codex or Antigravity build layers, keyframes, expressions and effects inside an After Effects comp.</p></li>
+    <li><a class="name" href="https://github.com/Dszae/AltTabs">AltTabs</a><span class="meta">C++</span>
+      <p>Keyboard-driven floating tab switcher for Chromium browsers on Windows. Alt+Q, type, switch.</p></li>
+    <li><a class="name" href="https://github.com/Dszae/taskbar-fixer">taskbar-fixer</a><span class="meta">C++ · Windhawk</span>
+      <p>Hides the Windows 11 taskbar and blocks accidental edge reveal while apps like DaVinci Resolve or Photoshop are open.</p></li>
+    <li><a class="name" href="https://github.com/Dszae/ShieldFix">ShieldFix</a><span class="meta">TypeScript · MV3</span>
+      <p>Browser extension that detects "ad blocker detected" walls and fixes them locally, without turning off Brave Shields.</p></li>
+    <li><a class="name" href="https://github.com/Dszae/interactive-physics-lab">interactive-physics-lab</a><span class="meta">Python · NumPy</span>
+      <p>A unit-tested NumPy engine and Jupyter notebooks that visualize electric, magnetic and electromagnetic fields.</p></li>
+    <li><a class="name" href="https://github.com/Dszae/beatMarker">beatMarker</a><span class="meta">JavaScript · CEP</span>
+      <p>After Effects panel that analyzes audio rhythm and places beat markers on the composition.</p></li>
+    <li><a class="name" href="https://github.com/Dszae/git-visualizer">git-visualizer</a><span class="meta">JavaScript</span>
+      <p>Learn Git by watching it: live commit graphs, simulated commands and guided workflows.</p></li>
+    <li><a class="name" href="https://github.com/Dszae/Personal-Website-SEO-Crawler">Personal-Website-SEO-Crawler</a><span class="meta">Python · Streamlit</span>
+      <p>Crawls a personal site and audits pages, sitemaps, JSON-LD, internal links and images from real HTTP responses.</p></li>
+    <li><a class="name" href="https://github.com/Dszae/ioe-admission-guide">ioe-admission-guide</a><span class="meta">TypeScript</span>
+      <p>Rank prediction and college priority planning for IOE engineering applicants.</p></li>
+  </ul>
+
+  <footer>Dipesh Sapkota · Kathmandu, Nepal</footer>
+</main>
+</body>
+</html>
