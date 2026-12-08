@@ -6,10 +6,10 @@ All source code is public at https://github.com/Dszae.
 
 ## Live tools on this site
 
-- [Shuddha Voice](https://dszae.github.io/Shuddha-Voice/): free in-browser voice cleanup with noise reduction, 50/60 Hz hum removal, de-esser, leveler and LUFS loudness. Audio is not uploaded.
-- [After Effects Downgrade](https://dszae.github.io/After_effects_downgrade/): converts .aep, .aet, .aepx and .ffx files so older After Effects versions can open them. Client-side, also a CLI.
-- [wavecursor](https://dszae.github.io/wavecursor/): sine-wave cursor trail with spring ring, click ripples and pixel rulers, for web pages and Windows.
-- [Workshop MCQs](https://dszae.github.io/workshopmcqs/): multiple-choice practice for Engineering Workshop (ENME 106).
+- [Shuddha Voice](https://dszae.is-a.dev/Shuddha-Voice/): free in-browser voice cleanup with noise reduction, 50/60 Hz hum removal, de-esser, leveler and LUFS loudness. Audio is not uploaded.
+- [After Effects Downgrade](https://dszae.is-a.dev/After_effects_downgrade/): converts .aep, .aet, .aepx and .ffx files so older After Effects versions can open them. Client-side, also a CLI.
+- [wavecursor](https://dszae.is-a.dev/wavecursor/): sine-wave cursor trail with spring ring, click ripples and pixel rulers, for web pages and Windows.
+- [Workshop MCQs](https://dszae.is-a.dev/workshopmcqs/): multiple-choice practice for Engineering Workshop (ENME 106).
 
 ## Other projects
 
