@@ -51,6 +51,7 @@
       "knowsAbout": ["Computer Engineering", "Artificial Intelligence", "Machine Learning", "Motion Graphics", "Video Editing", "Adobe After Effects"],
       "sameAs": [
         "https://github.com/Dszae",
+        "https://www.linkedin.com/in/dipeshsapkota7",
         "https://www.dipeshsapkota7.com.np/",
         "https://dev.to/dszae",
         "https://www.instagram.com/dsz.ae/",
@@ -73,7 +74,7 @@
       "name": "Dszae | Projects by Dipesh Sapkota",
       "isPartOf": { "@id": "https://dszae.is-a.dev/#website" },
       "mainEntity": { "@id": "https://dszae.is-a.dev/#person" },
-      "dateModified": "2026-12-05"
+      "dateModified": "2026-12-09"
     },
     {
       "@type": "ItemList",
@@ -213,6 +214,24 @@
   .repo span { font:400 12px/16px var(--mono); color:var(--muted); text-align:right; }
   [hidden] { display:none !important; }
 
+  /* search, screenshots, status, changelog */
+  .find { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .find input { height:42px; width:200px; padding:0 12px; border:1px solid var(--line); border-radius:10px; background:var(--card);
+    color:var(--text); font:400 14px/1 var(--sans); }
+  .find input::placeholder { color:var(--muted); }
+  .none { color:var(--text-2); margin:0 0 32px; }
+  .tool .shot { grid-column:1 / -1; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:cover; object-position:top;
+    border-radius:10px; border:1px solid var(--line); margin-bottom:8px; background:var(--raised); }
+  .status { display:inline-block; margin-left:8px; padding:2px 8px; border-radius:999px; font:500 11px/16px var(--mono);
+    color:var(--text-2); background:var(--raised); white-space:nowrap; }
+  .status.done { color:var(--accent); }
+  .repo span .status { display:block; width:max-content; margin:6px 0 0 auto; }
+  .repo p a.demo { font:500 14px/22px var(--sans); color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+  .log { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  .log li { display:grid; grid-template-columns:120px 1fr; gap:16px; padding:12px 0; border-bottom:1px solid var(--line); }
+  .log time { font:400 13px/22px var(--mono); color:var(--muted); }
+  .log a { text-decoration-color:var(--muted); text-underline-offset:3px; }
+
   /* about + faq */
   .split { display:grid; grid-template-columns:1fr 1fr; gap:64px; }
   .split .lede { margin:16px 0 24px; }
@@ -239,6 +258,9 @@
     .tools, .split { grid-template-columns:1fr; gap:16px; }
     .split { gap:40px; }
     .filters { max-width:100%; overflow-x:auto; }
+    .find, .find input { width:100%; }
+    .repo span .status { margin:6px 0 0; }
+    .log li { grid-template-columns:1fr; gap:2px; }
     .repo { grid-template-columns:1fr auto; gap:4px 16px; }
     .repo p { grid-column:1 / -1; grid-row:2; }
     .chain { grid-template-columns:1fr 1fr; }
@@ -262,6 +284,7 @@
     </a>
     <nav aria-label="Primary">
       <a href="#tools">Tools</a>
+      <a href="#changelog">Changelog</a>
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
       <a href="https://github.com/Dszae">GitHub</a>
@@ -308,8 +331,10 @@
       <div class="sec-head">
         <div>
           <h2 id="tools-title">Tools and projects</h2>
-          <p>The green dot means it runs on this site. Everything else links to its repo.</p>
+          <p>The green dot means it runs on this site. Completed means it has a tagged release.</p>
         </div>
+        <div class="find">
+        <input type="search" id="q" placeholder="Search projects" aria-label="Search projects" autocomplete="off">
         <div class="filters" role="group" aria-label="Filter projects">
           <button type="button" aria-pressed="true" data-f="all">All</button>
           <button type="button" aria-pressed="false" data-f="web">Web</button>
@@ -317,41 +342,63 @@
           <button type="button" aria-pressed="false" data-f="ae">After Effects</button>
           <button type="button" aria-pressed="false" data-f="ai">AI and science</button>
         </div>
+        </div>
       </div>
+      <p class="none" id="none" hidden>No projects match that search.</p>
 
       <!-- shortcut: lists are hand-kept; add an entry when a repo gets Pages or a new project ships -->
       <h3 class="sub" id="live-title">Live on this site</h3>
       <ul class="tools" aria-labelledby="live-title">
-        <li class="tool" data-t="web"><span class="live" aria-hidden="true"></span>
+        <li class="tool" data-t="web"><img class="shot" src="/shots/shuddha-voice.webp" width="640" height="400" alt="" loading="lazy"><span class="live" aria-hidden="true"></span>
           <h4><a href="/Shuddha-Voice/">Shuddha Voice</a></h4>
           <p>Voice cleanup in the browser: noise reduction, 50/60 Hz hum removal, de-esser, leveler and LUFS loudness for YouTube and podcasts. Audio never leaves your machine.</p>
-          <span class="stack">HTML · Web Audio</span></li>
-        <li class="tool" data-t="web ae"><span class="live" aria-hidden="true"></span>
+          <span class="stack">HTML · Web Audio <b class="status done">Completed · v1.0.0</b></span></li>
+        <li class="tool" data-t="web ae"><img class="shot" src="/shots/after-effects-downgrade.webp" width="640" height="400" alt="" loading="lazy"><span class="live" aria-hidden="true"></span>
           <h4><a href="/After_effects_downgrade/">After Effects Downgrade</a></h4>
           <p>Converts After Effects projects (.aep, .aet, .aepx) and presets (.ffx) so older versions can open them. Client-side, with a CLI too.</p>
-          <span class="stack">JavaScript · CLI</span></li>
-        <li class="tool" data-t="web windows"><span class="live" aria-hidden="true"></span>
+          <span class="stack">JavaScript · CLI <b class="status">In development</b></span></li>
+        <li class="tool" data-t="web windows"><img class="shot" src="/shots/wavecursor.webp" width="640" height="400" alt="" loading="lazy"><span class="live" aria-hidden="true"></span>
           <h4><a href="/wavecursor/">wavecursor</a></h4>
           <p>A cursor with a sine-wave trail, spring ring, click ripples, coordinate readout and pixel rulers. One file for web pages, plus a Windows desktop build.</p>
-          <span class="stack">JavaScript · C#</span></li>
-        <li class="tool" data-t="web"><span class="live" aria-hidden="true"></span>
+          <span class="stack">JavaScript · C# <b class="status done">Completed · v1.1.0</b></span></li>
+        <li class="tool" data-t="web"><img class="shot" src="/shots/workshopmcqs.webp" width="640" height="400" alt="" loading="lazy"><span class="live" aria-hidden="true"></span>
           <h4><a href="/workshopmcqs/">Workshop MCQs</a></h4>
-          <p>Multiple-choice practice for Engineering Workshop (ENME 106).</p>
-          <span class="stack">JavaScript</span></li>
+          <p>Multiple-choice practice for Engineering Workshop (ENME 106): 118 questions across eight chapters.</p>
+          <span class="stack">JavaScript <b class="status">In development</b></span></li>
       </ul>
 
       <h3 class="sub" id="repo-title">On GitHub</h3>
       <ul class="repos" aria-labelledby="repo-title">
-        <li class="repo" data-t="ae ai"><a href="https://github.com/Dszae/after-effects-mcp">after-effects-mcp</a><p>MCP server and in-app panel that lets Claude, Codex or Antigravity build layers, keyframes, expressions and effects in an After Effects comp.</p><span>TypeScript</span></li>
-        <li class="repo" data-t="windows"><a href="https://github.com/Dszae/AltTabs">AltTabs</a><p>Keyboard-driven floating tab switcher for Chromium browsers on Windows. Alt+Q, type, switch.</p><span>C++</span></li>
-        <li class="repo" data-t="windows"><a href="https://github.com/Dszae/taskbar-fixer">taskbar-fixer</a><p>Hides the Windows 11 taskbar and blocks accidental edge reveal while apps like DaVinci Resolve or Photoshop are open.</p><span>C++ · Windhawk</span></li>
-        <li class="repo" data-t="web"><a href="https://github.com/Dszae/ShieldFix">ShieldFix</a><p>Browser extension that detects "ad blocker detected" walls and fixes them locally, without turning off Brave Shields.</p><span>TypeScript</span></li>
-        <li class="repo" data-t="ai"><a href="https://github.com/Dszae/interactive-physics-lab">interactive-physics-lab</a><p>A unit-tested NumPy engine and Jupyter notebooks that visualize electric, magnetic and electromagnetic fields.</p><span>Python</span></li>
-        <li class="repo" data-t="ae"><a href="https://github.com/Dszae/beatMarker">beatMarker</a><p>After Effects panel that analyzes audio rhythm and drops beat markers on the composition.</p><span>JavaScript · CEP</span></li>
-        <li class="repo" data-t="web"><a href="https://github.com/Dszae/git-visualizer">git-visualizer</a><p>Learn Git by watching it: live commit graphs, simulated commands and guided workflows.</p><span>JavaScript</span></li>
-        <li class="repo" data-t="ai web"><a href="https://github.com/Dszae/Personal-Website-SEO-Crawler">seo-crawler</a><p>Crawls a personal site and audits pages, sitemaps, JSON-LD, internal links and images from real HTTP responses.</p><span>Python · Streamlit</span></li>
-        <li class="repo" data-t="web"><a href="https://github.com/Dszae/ioe-admission-guide">ioe-admission-guide</a><p>Rank prediction and college priority planning for IOE engineering applicants.</p><span>TypeScript</span></li>
+        <li class="repo" data-t="ae ai"><a href="https://github.com/Dszae/after-effects-mcp">after-effects-mcp</a><p>MCP server and in-app panel that lets Claude, Codex or Antigravity build layers, keyframes, expressions and effects in an After Effects comp.</p><span>TypeScript<b class="status">In development</b></span></li>
+        <li class="repo" data-t="windows"><a href="https://github.com/Dszae/AltTabs">AltTabs</a><p>Keyboard-driven floating tab switcher for Chromium browsers on Windows. Alt+Q, type, switch. <a class="demo" href="https://windhawk.net/mods/alttabs">Get it on Windhawk</a></p><span>C++<b class="status done">Completed · v1.5.0</b></span></li>
+        <li class="repo" data-t="windows"><a href="https://github.com/Dszae/taskbar-fixer">taskbar-fixer</a><p>Hides the Windows 11 taskbar and blocks accidental edge reveal while apps like DaVinci Resolve or Photoshop are open.</p><span>C++ · Windhawk<b class="status">In development</b></span></li>
+        <li class="repo" data-t="web"><a href="https://github.com/Dszae/ShieldFix">ShieldFix</a><p>Browser extension that detects "ad blocker detected" walls and fixes them locally, without turning off Brave Shields. <a class="demo" href="https://github.com/Dszae/ShieldFix/releases/latest">Download</a></p><span>TypeScript<b class="status done">Completed · v1.0.0</b></span></li>
+        <li class="repo" data-t="ai"><a href="https://github.com/Dszae/interactive-physics-lab">interactive-physics-lab</a><p>A unit-tested NumPy engine and Jupyter notebooks that visualize electric, magnetic and electromagnetic fields.</p><span>Python<b class="status">In development</b></span></li>
+        <li class="repo" data-t="ae"><a href="https://github.com/Dszae/beatMarker">beatMarker</a><p>After Effects panel that analyzes audio rhythm and drops beat markers on the composition.</p><span>JavaScript · CEP<b class="status">In development</b></span></li>
+        <li class="repo" data-t="web"><a href="https://github.com/Dszae/git-visualizer">git-visualizer</a><p>Learn Git by watching it: live commit graphs, simulated commands and guided workflows. <a class="demo" href="https://git-visualizer.dipeshsapkota7.com.np/">Live demo</a></p><span>JavaScript<b class="status">In development</b></span></li>
+        <li class="repo" data-t="ai web"><a href="https://github.com/Dszae/Personal-Website-SEO-Crawler">seo-crawler</a><p>Crawls a personal site and audits pages, sitemaps, JSON-LD, internal links and images from real HTTP responses.</p><span>Python · Streamlit<b class="status">In development</b></span></li>
+        <li class="repo" data-t="web"><a href="https://github.com/Dszae/ioe-admission-guide">ioe-admission-guide</a><p>Rank prediction and college priority planning for IOE engineering applicants. <a class="demo" href="https://ioe-admission.dipeshsapkota7.com.np/">Live demo</a></p><span>TypeScript<b class="status">In development</b></span></li>
       </ul>
+    </section>
+
+    <section id="changelog" aria-labelledby="log-title">
+      <div class="split">
+        <div>
+          <h2 id="log-title">Changelog</h2>
+          <p class="lede">Releases and new projects, newest first. Each release has full notes on GitHub.</p>
+        </div>
+        <!-- shortcut: entries are hand-kept from GitHub releases; add one per release -->
+        <ol class="log">
+          <li><time datetime="2026-12-09">9 Dec 2026</time><span>This hub: project search, release status on every project, screenshots and a changelog.</span></li>
+          <li><time datetime="2026-12-08">8 Dec 2026</time><span><a href="https://github.com/Dszae/AltTabs/releases">AltTabs 1.4.0 and 1.5.0</a>: font settings, hotkey settings and switch on release.</span></li>
+          <li><time datetime="2026-12-05">5 Dec 2026</time><span><a href="https://github.com/Dszae/Shuddha-Voice/releases">Shuddha Voice 1.0.0</a>: first release, live on this site.</span></li>
+          <li><time datetime="2026-12-05">5 Dec 2026</time><span><a href="https://github.com/Dszae/AltTabs/releases">AltTabs 1.3.0</a>: tab icons.</span></li>
+          <li><time datetime="2026-11-28">28 Nov 2026</time><span><a href="https://github.com/Dszae/after-effects-mcp">after-effects-mcp</a> started.</span></li>
+          <li><time datetime="2026-11-27">27 Nov 2026</time><span><a href="https://github.com/Dszae/wavecursor/releases">wavecursor 1.0.0 and 1.1.0</a>: first release, then a settings window.</span></li>
+          <li><time datetime="2026-11-26">26 Nov 2026</time><span><a href="https://github.com/Dszae/AltTabs/releases">AltTabs 1.2.0</a>: now in the Windhawk catalog.</span></li>
+          <li><time datetime="2026-11-17">17 Nov 2026</time><span><a href="https://github.com/Dszae/ShieldFix/releases">ShieldFix 1.0.0</a>: first release.</span></li>
+        </ol>
+      </div>
     </section>
 
     <section id="about" aria-labelledby="about-title">
@@ -367,7 +414,7 @@
           <li><b>Study</b><span>B.E. Computer Engineering, IOE Thapathali Campus, Tribhuvan University</span></li>
           <li><b>Focus</b><span>AI/ML, small software tools, motion design</span></li>
           <li><b>Based in</b><span>Kathmandu, Nepal</span></li>
-          <li><b>Elsewhere</b><span><a href="https://github.com/Dszae">GitHub</a> · <a href="https://dev.to/dszae">DEV</a> · <a href="https://www.instagram.com/dsz.ae/">Instagram</a></span></li>
+          <li><b>Elsewhere</b><span><a href="https://github.com/Dszae">GitHub</a> · <a href="https://www.linkedin.com/in/dipeshsapkota7">LinkedIn</a> · <a href="https://dev.to/dszae">DEV</a> · <a href="https://www.instagram.com/dsz.ae/">Instagram</a></span></li>
         </ul>
       </div>
     </section>
@@ -399,24 +446,37 @@
 
   <footer>
     <span>Dipesh Sapkota · Kathmandu, Nepal</span>
-    <nav aria-label="Footer"><a href="https://github.com/Dszae">GitHub</a><a href="https://www.dipeshsapkota7.com.np/">Portfolio</a><a href="/llms.txt">llms.txt</a></nav>
+    <nav aria-label="Footer"><a href="https://github.com/Dszae">GitHub</a><a href="https://www.linkedin.com/in/dipeshsapkota7">LinkedIn</a><a href="https://www.dipeshsapkota7.com.np/">Portfolio</a><a href="/llms.txt">llms.txt</a></nav>
   </footer>
 </div>
 
 <script>
-  // Filter; without JS every entry stays visible.
+  // Filter + search; without JS every entry stays visible.
   const btns = document.querySelectorAll('.filters button');
-  btns.forEach(b => b.addEventListener('click', () => {
-    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
-    document.querySelectorAll('[data-t]').forEach(el => {
-      el.hidden = b.dataset.f !== 'all' && !el.dataset.t.split(' ').includes(b.dataset.f);
+  const q = document.getElementById('q');
+  let cat = 'all';
+  function apply() {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    document.querySelectorAll('#tools [data-t]').forEach(el => {
+      const text = el.textContent.toLowerCase();
+      el.hidden = (cat !== 'all' && !el.dataset.t.split(' ').includes(cat)) || !words.every(w => text.includes(w));
     });
     // hide a group heading when its list is empty
+    let shown = 0;
     document.querySelectorAll('h3.sub').forEach(h => {
       const list = h.nextElementSibling;
-      h.hidden = list.hidden = ![...list.children].some(li => !li.hidden);
+      const n = [...list.children].filter(li => !li.hidden).length;
+      h.hidden = list.hidden = !n;
+      shown += n;
     });
+    document.getElementById('none').hidden = shown > 0;
+  }
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    cat = b.dataset.f;
+    apply();
   }));
+  q.addEventListener('input', apply);
 </script>
 </body>
 </html>
